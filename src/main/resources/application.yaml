@@ -21,7 +21,7 @@ spring:
   # See https://docs.spring.io/spring-boot/how-to/data-initialization.html
   app:
     datasource:
-      jdbc-url: 'jdbc:hsqldb:hsql://localhost/rewards'
+      jdbc-url: 'jdbc:hsqldb:hsql://localhost:9002/rewards'
       username: sa
   sql:
     init:
