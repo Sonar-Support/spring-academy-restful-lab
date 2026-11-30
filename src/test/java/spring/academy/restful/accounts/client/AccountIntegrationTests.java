@@ -1,7 +1,6 @@
 package spring.academy.restful.accounts.client;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -182,7 +181,7 @@ public class AccountIntegrationTests {
         Account account = (Account) response.getBody();
 
         assertNotNull(account);
-        assertTotalPercentageIsCorrect(account, "100%");
+        assertTotalPercentageIsCorrect(account);
         // Add it again or next run will fail
         response = makeAuthenticatedHttpRequest(
                 "/accounts/{accountId}/beneficiaries",
@@ -197,7 +196,7 @@ public class AccountIntegrationTests {
         URI beneficiaryLocation = URI.create(Objects.requireNonNull(response.getHeaders().get(HttpHeaders.LOCATION)).getFirst());
         assertNotNull(beneficiaryLocation);
 
-        Map<String, Percentage> allocationPercentages = new HashMap<String, Percentage>();
+        Map<String, Percentage> allocationPercentages = new HashMap<>();
         allocationPercentages.put("Antolin", Percentage.valueOf("20%"));
         allocationPercentages.put("Argus", Percentage.valueOf("30%"));
         allocationPercentages.put("Gian", Percentage.valueOf("35%"));
@@ -226,7 +225,7 @@ public class AccountIntegrationTests {
         assertNotNull(response);
         account = (Account) response.getBody();
         assertNotNull(account);
-        assertTotalPercentageIsCorrect(account, "100%");
+        assertTotalPercentageIsCorrect(account);
     }
 
     private ResponseEntity<?> createAccount(Account account) throws URISyntaxException {
@@ -290,9 +289,9 @@ public class AccountIntegrationTests {
         return restTemplate.exchange(url, httpMethod, httpRequestEntity, responseClass, urlPathVariable);
     }
 
-    private static void assertTotalPercentageIsCorrect(Account account, String totalPercentage) {
-        Optional<Percentage> total = account.getBeneficiaries().stream().map(b -> b.getAllocationPercentage()).reduce(Percentage::add);
-        assertEquals(Percentage.valueOf(totalPercentage), total.get(), "Total percentage of the beneficiaries should be " + totalPercentage);
+    private static void assertTotalPercentageIsCorrect(Account account) {
+        Optional<Percentage> total = account.getBeneficiaries().stream().map(Beneficiary::getAllocationPercentage).reduce(Percentage::add);
+        assertEquals(Percentage.valueOf("100%"), total.get(), "Total percentage of the beneficiaries should be " + "100%");
     }
 
     private void addAndDeleteBeneficiary(String beneficiaryName, Long accountId) {
