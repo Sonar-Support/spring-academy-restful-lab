@@ -83,6 +83,10 @@ public class JpaAccountManager extends AbstractAccountManager {
 	@Transactional
 	public void updateBeneficiaryAllocationPercentages(Long accountId, Map<String, Percentage> allocationPercentages) {
 		Account account = getAccount(accountId);
+                if (account == null) {
+                        return;
+                }
+
 		for (Entry<String, Percentage> entry : allocationPercentages.entrySet()) {
 			account.getBeneficiary(entry.getKey()).setAllocationPercentage(entry.getValue());
 		}
