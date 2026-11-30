@@ -26,10 +26,10 @@ import spring.academy.restful.rewards.internal.account.Beneficiary;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.net.URI;
+import java.security.SecureRandom;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 
 /**
  * A controller handling requests for CRUD operations on Accounts and their
@@ -40,7 +40,9 @@ public class AccountController {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    private AccountManager accountManager;
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    private final AccountManager accountManager;
 
     /**
      * Creates a new AccountController with a given account manager.
@@ -76,9 +78,9 @@ public class AccountController {
      */
     @PostMapping(value = "/accounts")
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<Void> createAccount(@RequestBody Account newAccount) {
+    public ResponseEntity<Void> createAccount(@RequestBody CreateAccountRequest request) {
         // Saving the account also sets its entity Id
-        Account account = accountManager.save(newAccount);
+        Account account = accountManager.save(request.toAccount());
 
         // Return a ResponseEntity - it will be used to build the
         // HttpServletResponse.
@@ -145,7 +147,7 @@ public class AccountController {
 
         // If there are more than one beneficiary and the one that we are deleting has one that is not 0,
         // we need to reset the allocation percentages.
-        if (account.getBeneficiaries().size() != 1 && (!b.getAllocationPercentage().equals(Percentage.zero()))) {
+        if (!hasSingleBeneficiary(account) && (!b.getAllocationPercentage().equals(Percentage.zero()))) {
             resetAllocationPercentages(accountId, beneficiaryName, account, b);
         }
 
@@ -188,6 +190,13 @@ public class AccountController {
         return account;
     }
 
+    /**
+     * Returns true when the given account has exactly one beneficiary.
+     */
+    private static boolean hasSingleBeneficiary(Account account) {
+        return account.getBeneficiaries().size() == 1;
+    }
+
     private void resetAllocationPercentages(Long accountId, String beneficiaryName, Account account, Beneficiary b) {
         int newNumberOfBeneficiaries = account.getBeneficiaries().size() - 1;
         BigDecimal removedAllocationPercentage = b.getAllocationPercentage().asBigDecimal();
@@ -195,6 +204,7 @@ public class AccountController {
                 .divide(BigDecimal.valueOf(newNumberOfBeneficiaries), RoundingMode.DOWN);
         Map<String, Percentage> allocationPercentages = new HashMap<String, Percentage>();
         BigDecimal totalOfRebalancedBeneficiariesPercentage = new BigDecimal(0);
+        // Rebalance the allocation percentages of the remaining beneficiaries
         for (Beneficiary beneficiary : account.getBeneficiaries()) {
             if (!beneficiaryName.equals(beneficiary.getName())) {
                 Percentage newPercentage = beneficiary.getAllocationPercentage()
@@ -203,7 +213,7 @@ public class AccountController {
                 totalOfRebalancedBeneficiariesPercentage = totalOfRebalancedBeneficiariesPercentage.add(newPercentage.asBigDecimal());
             }
         }
-        String randomName = (String) allocationPercentages.keySet().toArray()[new Random().nextInt(allocationPercentages.keySet().toArray().length)];
+        String randomName = (String) allocationPercentages.keySet().toArray()[RANDOM.nextInt(allocationPercentages.keySet().toArray().length)];
         allocationPercentages.put(randomName, allocationPercentages.get(randomName)
                 .add(new Percentage(BigDecimal.valueOf(1L).subtract(totalOfRebalancedBeneficiariesPercentage))));
         accountManager.updateBeneficiaryAllocationPercentages(accountId, allocationPercentages);
