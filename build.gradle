@@ -63,3 +63,15 @@ jacocoTestReport {
 	}
 }
 
+// Prints a bearer token for the local API to stdout, e.g.
+// curl -H "Authorization: Bearer $(./gradlew -q generateJwtToken)" http://localhost:8080/accounts
+tasks.register('generateJwtToken', JavaExec) {
+	group = 'application'
+	description = 'Prints a signed JWT bearer token for the local API to stdout'
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'spring.academy.restful.jwt.GenerateJwtToken'
+	javaLauncher = javaToolchains.launcherFor {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
