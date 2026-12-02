@@ -109,8 +109,11 @@ class RestaurantTest {
 		Restaurant restaurant = new Restaurant(NUMBER, NAME);
 		restaurant.setBenefitPercentage(Percentage.valueOf("0.10"));
 
+		Account account = account();
+		Dining meal = dining("100.00");
+
 		IllegalStateException e = assertThrows(IllegalStateException.class,
-				() -> restaurant.calculateBenefitFor(account(), dining("100.00")));
+				() -> restaurant.calculateBenefitFor(account, meal));
 		assertEquals("No benefit availability policy set for restaurant '" + NUMBER + "'",
 				e.getMessage());
 	}
@@ -133,12 +136,7 @@ class RestaurantTest {
 
 	@Test
 	void policyCodeFromUnknownPolicyImplementationFails() {
-		BenefitAvailabilityPolicy unknown = new BenefitAvailabilityPolicy() {
-			@Override
-			public boolean isBenefitAvailableFor(Account account, Dining dining) {
-				return false;
-			}
-		};
+		BenefitAvailabilityPolicy unknown = (account, dining) -> false;
 		Restaurant restaurant = restaurantWith(unknown);
 
 		IllegalArgumentException e = assertThrows(IllegalArgumentException.class,

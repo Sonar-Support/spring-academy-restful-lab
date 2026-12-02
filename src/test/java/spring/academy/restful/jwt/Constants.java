@@ -17,10 +17,5 @@ public class Constants {
     public static final List<String> AUDIENCE = List.of("rewards-api");
     public static final String[] SCOPE = {"rewards:BANKER", "rewards:CUSTOMER"};
 
-    public static final Consumer<JwtClaimsSet.Builder> EMPTY_BUILDER_COMSUMER = new Consumer<JwtClaimsSet.Builder>() {
-        @Override
-        public void accept(JwtClaimsSet.Builder builder) {
-            log.info("Empty JWTClaimsSet.Builder ");
-        }
-    };
+    public static final Consumer<JwtClaimsSet.Builder> EMPTY_BUILDER_COMSUMER = builder -> log.info("Empty JWTClaimsSet.Builder ");
 }

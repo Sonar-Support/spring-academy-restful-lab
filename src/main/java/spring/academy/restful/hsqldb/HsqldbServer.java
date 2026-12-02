@@ -4,6 +4,8 @@ import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.hsqldb.server.Server;
 import org.hsqldb.server.ServerAcl;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
@@ -18,6 +20,8 @@ import java.io.PrintWriter;
 @Profile("dev")
 public class HsqldbServer {
 
+    private static final Logger logger = LoggerFactory.getLogger(HsqldbServer.class);
+
     @Value("classpath:/devdb/hsqldb.properties")
     private Resource hsqldbProperties;
 
@@ -31,9 +35,10 @@ public class HsqldbServer {
         try {
             Server server = new Server();
             server.setProperties(PropertiesLoaderUtils.loadProperties(hsqldbProperties));
-            // With this you should see the startup sequence messages in the console
-            server.setLogWriter(new PrintWriter(System.out));
-            server.setErrWriter(new PrintWriter(System.out));
+            // With this you should see the startup sequence messages in the log
+            PrintWriter hsqldbOutput = new PrintWriter(new LineLoggingWriter(logger::info));
+            server.setLogWriter(hsqldbOutput);
+            server.setErrWriter(hsqldbOutput);
             return server;
         } catch (IOException | ServerAcl.AclFormatException e) {
             throw new RuntimeException(e);

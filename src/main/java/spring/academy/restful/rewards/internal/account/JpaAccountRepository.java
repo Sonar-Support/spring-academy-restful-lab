@@ -2,6 +2,7 @@ package spring.academy.restful.rewards.internal.account;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import org.hibernate.Hibernate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
@@ -44,7 +45,7 @@ public class JpaAccountRepository implements AccountRepository {
 		Account account = (Account) entityManager.find(Account.class, accountId.longValue());
 
 		// Force beneficiaries to load too - avoid Hibernate lazy loading error
-		account.getBeneficiaries().size();
+		Hibernate.initialize(account.getBeneficiaries());
 
 		return account;
 	}

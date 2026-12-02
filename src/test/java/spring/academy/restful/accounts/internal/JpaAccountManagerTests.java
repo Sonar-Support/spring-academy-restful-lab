@@ -134,8 +134,9 @@ class JpaAccountManagerTests {
 	void updateAllocationPercentagesFailsForUnknownAccount() {
 		when(entityManager.find(Account.class, UNKNOWN_ID)).thenReturn(null);
 
-		assertThatThrownBy(() -> accountManager.updateBeneficiaryAllocationPercentages(UNKNOWN_ID,
-				Map.of("Alice", Percentage.oneHundred())))
+		Map<String, Percentage> percentages = Map.of("Alice", Percentage.oneHundred());
+
+		assertThatThrownBy(() -> accountManager.updateBeneficiaryAllocationPercentages(UNKNOWN_ID, percentages))
 				.isInstanceOf(IllegalArgumentException.class)
 				.hasMessageContaining("No such account with id " + UNKNOWN_ID);
 	}

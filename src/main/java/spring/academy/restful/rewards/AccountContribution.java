@@ -13,11 +13,11 @@ import java.util.Set;
  */
 public class AccountContribution implements Serializable {
 
-	private String accountNumber;
+	private final String accountNumber;
 
-	private MonetaryAmount amount;
+	private final MonetaryAmount amount;
 
-	private Set<Distribution> distributions;
+	private final Set<Distribution> distributions;
 
 	/**
 	 * Creates a new account contribution.
@@ -77,13 +77,13 @@ public class AccountContribution implements Serializable {
 	 */
 	public static class Distribution implements Serializable {
 
-		private String beneficiary;
+		private final String beneficiary;
 
-		private MonetaryAmount amount;
+		private final MonetaryAmount amount;
 
-		private Percentage percentage;
+		private final Percentage percentage;
 
-		private MonetaryAmount totalSavings;
+		private final MonetaryAmount totalSavings;
 
 		/**
 		 * Creates a new distribution.
