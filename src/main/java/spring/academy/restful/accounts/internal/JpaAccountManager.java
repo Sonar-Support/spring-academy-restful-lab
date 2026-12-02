@@ -27,6 +27,7 @@ public class JpaAccountManager extends AbstractAccountManager {
 	 * {@link #setEntityManager(EntityManager)}.
 	 */
 	public JpaAccountManager() {
+		// No state to initialize here: the entity manager is injected by the container.
 	}
 
 	@PersistenceContext
@@ -56,14 +57,7 @@ public class JpaAccountManager extends AbstractAccountManager {
 	@Override
 	@Transactional(readOnly = true)
 	public Account getAccount(Long id) {
-		Account account = (Account) entityManager.find(Account.class, id);
-
-		if (account != null) {
-			// Force beneficiaries to load too - avoid Hibernate lazy loading error
-			account.getBeneficiaries().size();
-		}
-
-		return account;
+		return findAccount(id);
 	}
 
 	@Override
@@ -75,39 +69,69 @@ public class JpaAccountManager extends AbstractAccountManager {
 
 	@Override
 	@Transactional
-	public void update(Account account) {
-		entityManager.merge(account);
+	public Account update(Account account) {
+		return entityManager.merge(account);
 	}
 
 	@Override
 	@Transactional
 	public void updateBeneficiaryAllocationPercentages(Long accountId, Map<String, Percentage> allocationPercentages) {
-		Account account = getAccount(accountId);
-		for (Entry<String, Percentage> entry : allocationPercentages.entrySet()) {
-			account.getBeneficiary(entry.getKey()).setAllocationPercentage(entry.getValue());
-		}
+		applyAllocationPercentages(requireAccount(accountId), allocationPercentages);
 	}
 
 	@Override
 	@Transactional
 	public void addBeneficiary(Long accountId, String beneficiaryName) {
-		getAccount(accountId).addBeneficiary(beneficiaryName, Percentage.zero());
+		requireAccount(accountId).addBeneficiary(beneficiaryName, Percentage.zero());
 	}
 
 	@Override
 	@Transactional
 	public void removeBeneficiary(Long accountId, String beneficiaryName,
 			Map<String, Percentage> allocationPercentages) {
-		getAccount(accountId).removeBeneficiary(beneficiaryName);
+		Account account = requireAccount(accountId);
+		account.removeBeneficiary(beneficiaryName);
 
 		if (allocationPercentages != null)
-			updateBeneficiaryAllocationPercentages(accountId, allocationPercentages);
+			applyAllocationPercentages(account, allocationPercentages);
 	}
 
 	@Override
 	@Transactional
 	public void removeAccount(Long accountId) {
-		entityManager.remove(getAccount(accountId));
+		entityManager.remove(requireAccount(accountId));
+	}
+
+	/**
+	 * Loads an account with its beneficiaries, or returns null if there is no such account.
+	 */
+	private Account findAccount(Long id) {
+		Account account = entityManager.find(Account.class, id);
+
+		if (account != null) {
+			// Force beneficiaries to load too - avoid Hibernate lazy loading error
+			account.getBeneficiaries().size();
+		}
+
+		return account;
+	}
+
+	/**
+	 * Loads an account with its beneficiaries, throwing an IllegalArgumentException (mapped to 404 by the
+	 * controller) if there is no such account.
+	 */
+	private Account requireAccount(Long id) {
+		Account account = findAccount(id);
+		if (account == null) {
+			throw new IllegalArgumentException("No such account with id " + id);
+		}
+		return account;
+	}
+
+	private void applyAllocationPercentages(Account account, Map<String, Percentage> allocationPercentages) {
+		for (Entry<String, Percentage> entry : allocationPercentages.entrySet()) {
+			account.getBeneficiary(entry.getKey()).setAllocationPercentage(entry.getValue());
+		}
 	}
 
 }
