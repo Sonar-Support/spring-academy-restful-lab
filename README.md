@@ -72,7 +72,7 @@ Test sources live under `src/test/java` and include a token generator (`jwt/`) t
 | `GET` | `/accounts/{id}` | `rewards:CUSTOMER` or `rewards:BANKER`, and the returned account's name must equal the token subject (`@PostAuthorize`) |
 | `POST` | `/accounts` | `rewards:BANKER` |
 | `DELETE` | `/accounts/{accountId}` | `rewards:BANKER` |
-| `GET` | `/accounts/{accountId}/beneficiaries/{beneficiaryName}` | any authenticated caller |
+| `GET` | `/accounts/{accountId}/beneficiaries/{beneficiaryName}` | `rewards:CUSTOMER` or `rewards:BANKER` |
 | `POST` | `/accounts/{accountId}/beneficiaries` | `rewards:CUSTOMER` or `rewards:BANKER` |
 | `DELETE` | `/accounts/{accountId}/beneficiaries/{beneficiaryName}` | `rewards:CUSTOMER` or `rewards:BANKER` |
 | `PUT` | `/accounts/{accountId}` | `rewards:CUSTOMER` or `rewards:BANKER`, and the caller must own the account (`@authz.isOwnerOfTheAccount`) |
@@ -124,7 +124,7 @@ $ ./gradlew test
 ```
 
 - Tests run on JUnit Platform (`useJUnitPlatform()`). Each test result is logged as passed, skipped or failed.
-- JaCoCo writes the coverage report to `build/reports/jacoco/test/jacocoTestReport.xml` (XML only).
+- JaCoCo writes the coverage report to `build/reports/jacoco/test/jacocoTestReport.xml` (used by SonarQube and GitLab) and an HTML report under `build/reports/jacoco/test/html`.
 - Unit tests cover the value types (`MonetaryAmount`, `Percentage`, `SimpleDate`, `SimpleDateEditor`), the `Restaurant` aggregate, the request objects (`CreateAccountRequestTests`) and the account controller (`AccountControllerUnitTests`, a `@WebMvcTest` that loads the security configuration).
 - `AccountIntegrationTests` is a `@SpringBootTest` that starts the application on a random port, signs a token with `TokenGenerator` and calls the account endpoints.
 - No test in this repository activates the `test` profile, so the MySQL and Auth0 settings are not used by the default test run.
