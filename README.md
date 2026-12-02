@@ -69,10 +69,9 @@ Test sources live under `src/test/java` and include a token generator (`jwt/`) t
 | Method | Path | Required scope |
 | --- | --- | --- |
 | `GET` | `/accounts` | `rewards:CUSTOMER` or `rewards:BANKER` |
-| `GET` | `/accounts/{id}` | `rewards:CUSTOMER` or `rewards:BANKER` |
-| `POST` | `/accounts` | `rewards:BANKER` |
+| `GET` | `/accounts/{id}` | `rewards:CUSTOMER` or `rewards:BANKER`, and the returned account's name must equal the token subject (`@PostAuthorize`) || `POST` | `/accounts` | `rewards:BANKER` |
 | `DELETE` | `/accounts/{accountId}` | `rewards:BANKER` |
-| `GET` | `/accounts/{accountId}/beneficiaries/{beneficiaryName}` | any authenticated caller |
+| `GET` | `/accounts/{accountId}/beneficiaries/{beneficiaryName}` | `rewards:CUSTOMER` or `rewards:BANKER` |
 | `POST` | `/accounts/{accountId}/beneficiaries` | `rewards:CUSTOMER` or `rewards:BANKER` |
 | `DELETE` | `/accounts/{accountId}/beneficiaries/{beneficiaryName}` | `rewards:CUSTOMER` or `rewards:BANKER` |
 | `PUT` | `/accounts/{accountId}` | `rewards:CUSTOMER` or `rewards:BANKER`, and the caller must own the account (`@authz.isOwnerOfTheAccount`) |
@@ -124,14 +123,14 @@ $ ./gradlew test
 ```
 
 - Tests run on JUnit Platform (`useJUnitPlatform()`). Each test result is logged as passed, skipped or failed.
-- JaCoCo writes the coverage report to `build/reports/jacoco/test/jacocoTestReport.xml` (XML only).
+- JaCoCo writes the coverage report to `build/reports/jacoco/test/jacocoTestReport.xml` (used by SonarQube and GitLab) and an HTML report under `build/reports/jacoco/test/html`.
 - Unit tests cover the value types (`MonetaryAmount`, `Percentage`, `SimpleDate`, `SimpleDateEditor`), the `Restaurant` aggregate, the request objects (`CreateAccountRequestTests`) and the account controller (`AccountControllerUnitTests`, a `@WebMvcTest` that loads the security configuration).
 - `AccountIntegrationTests` is a `@SpringBootTest` that starts the application on a random port, signs a token with `TokenGenerator` and calls the account endpoints.
 - No test in this repository activates the `test` profile, so the MySQL and Auth0 settings are not used by the default test run.
 
 ## Quality and CI
 
-- **SonarQube**: the Gradle plugin is configured for the `sonar-support` organization and the `Sonar-Support_spring-academy-restful-lab` project on SonarQube Cloud. `.sonar-config.json` holds the same project key for the SonarQube CLI.
+- **SonarQube**: the Gradle plugin is configured for the `sonar-support` organization and the `Sonar-Support_spring-academy-restful-lab` project on SonarQube Cloud.
 - **GitHub Actions** (`.github/workflows/gradle.yml`): runs on pushes to `main` and `release-abc`, and on pull requests. It uses JDK 21 (Temurin), then runs `./gradlew build sonar`. The `SONAR_TOKEN` secret is required. Its history is fetched in full so the analysis can use it.
 - **GitLab CI** (`.gitlab-ci.yml`): three stages, `build`, `test` and `analyze`, using the `gradle:alpine` image. The `test` stage publishes JUnit and JaCoCo reports, and `analyze` runs `gradle sonar`.
 
