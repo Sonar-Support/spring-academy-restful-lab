@@ -2,7 +2,8 @@ name: Build
 on:
   push:
     branches:
-      - main # the name of your main branch
+      - main
+      - release-abc
   pull_request:
     types: [opened, synchronize, reopened]
 jobs:
@@ -31,7 +32,6 @@ jobs:
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle') }}
           restore-keys: ${{ runner.os }}-gradle
       - name: Build and analyze
-        env:
+        env: # no need of SONAR_HOST_URL if you want to use sonarcloud.io
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}  
         run: ./gradlew build sonar -Dsonar.scanner.skipJreProvisioning=true --info

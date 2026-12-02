@@ -153,6 +153,10 @@ public class Restaurant {
 	 * @return the benefit amount eligible for reward
 	 */
 	public MonetaryAmount calculateBenefitFor(Account account, Dining dining) {
+		if (benefitAvailabilityPolicy == null) {
+			throw new IllegalStateException("No benefit availability policy set for restaurant '"
+					+ number + "'");
+		}
 		if (benefitAvailabilityPolicy.isBenefitAvailableFor(account, dining)) {
 			return dining.getAmount().multiplyBy(benefitPercentage);
 		} else {
@@ -187,7 +191,10 @@ public class Restaurant {
 	@Access(AccessType.PROPERTY)
 	@Column(name = "BENEFIT_AVAILABILITY_POLICY")
 	protected String getDbBenefitAvailabilityPolicy() {
-		if (benefitAvailabilityPolicy == AlwaysAvailable.INSTANCE) {
+		if (benefitAvailabilityPolicy == null) {
+			throw new IllegalStateException("No benefit availability policy set for restaurant '"
+					+ number + "'");
+		} else if (benefitAvailabilityPolicy == AlwaysAvailable.INSTANCE) {
 			return "A";
 		} else if (benefitAvailabilityPolicy == NeverAvailable.INSTANCE) {
 			return "N";
