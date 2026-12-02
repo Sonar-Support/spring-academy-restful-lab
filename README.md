@@ -69,7 +69,8 @@ Test sources live under `src/test/java` and include a token generator (`jwt/`) t
 | Method | Path | Required scope |
 | --- | --- | --- |
 | `GET` | `/accounts` | `rewards:CUSTOMER` or `rewards:BANKER` |
-| `GET` | `/accounts/{id}` | `rewards:CUSTOMER` or `rewards:BANKER`, and the returned account's name must equal the token subject (`@PostAuthorize`) || `POST` | `/accounts` | `rewards:BANKER` |
+| `GET` | `/accounts/{id}` | `rewards:CUSTOMER` or `rewards:BANKER`, and the returned account's name must equal the token subject (`@PostAuthorize`) |
+| `POST` | `/accounts` | `rewards:BANKER` |
 | `DELETE` | `/accounts/{accountId}` | `rewards:BANKER` |
 | `GET` | `/accounts/{accountId}/beneficiaries/{beneficiaryName}` | `rewards:CUSTOMER` or `rewards:BANKER` |
 | `POST` | `/accounts/{accountId}/beneficiaries` | `rewards:CUSTOMER` or `rewards:BANKER` |
