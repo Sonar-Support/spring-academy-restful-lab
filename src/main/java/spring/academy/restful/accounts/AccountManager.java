@@ -48,11 +48,13 @@ public interface AccountManager {
 
 	/**
 	 * Takes a changed account and persists any changes made to it.
-	 * 
+	 *
 	 * @param account
 	 *            The account with changes
+	 * @return The persistent account - this may or may not be the same object
+	 *         as the method argument.
 	 */
-	public void update(Account account);
+	public Account update(Account account);
 
 	/**
 	 * Updates the allocation percentages for the entire collection of

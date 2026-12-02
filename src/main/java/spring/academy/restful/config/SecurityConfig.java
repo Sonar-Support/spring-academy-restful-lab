@@ -12,16 +12,19 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
+    private static final String CUSTOMER_AUTHORITY = "SCOPE_rewards:CUSTOMER";
+    private static final String BANKER_AUTHORITY = "SCOPE_rewards:BANKER";
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.GET, "/accounts/**").hasAnyAuthority("SCOPE_rewards:CUSTOMER", "SCOPE_rewards:BANKER")
-                        .requestMatchers(HttpMethod.POST, "/accounts/{accountId}/beneficiaries").hasAnyAuthority("SCOPE_rewards:CUSTOMER", "SCOPE_rewards:BANKER")
-                        .requestMatchers(HttpMethod.DELETE, "/accounts/{accountId}/beneficiaries/{beneficiaryId}").hasAnyAuthority("SCOPE_rewards:CUSTOMER", "SCOPE_rewards:BANKER")
-                        .requestMatchers(HttpMethod.PUT, "/accounts/{accountId}").hasAnyAuthority("SCOPE_rewards:CUSTOMER", "SCOPE_rewards:BANKER")
-                        .requestMatchers(HttpMethod.POST, "/accounts").hasAuthority("SCOPE_rewards:BANKER")
-                        .requestMatchers(HttpMethod.DELETE, "/accounts/{accountId}").hasAuthority("SCOPE_rewards:BANKER")
+                        .requestMatchers(HttpMethod.GET, "/accounts/**").hasAnyAuthority(CUSTOMER_AUTHORITY, BANKER_AUTHORITY)
+                        .requestMatchers(HttpMethod.POST, "/accounts/{accountId}/beneficiaries").hasAnyAuthority(CUSTOMER_AUTHORITY, BANKER_AUTHORITY)
+                        .requestMatchers(HttpMethod.DELETE, "/accounts/{accountId}/beneficiaries/{beneficiaryId}").hasAnyAuthority(CUSTOMER_AUTHORITY, BANKER_AUTHORITY)
+                        .requestMatchers(HttpMethod.PUT, "/accounts/{accountId}").hasAnyAuthority(CUSTOMER_AUTHORITY, BANKER_AUTHORITY)
+                        .requestMatchers(HttpMethod.POST, "/accounts").hasAuthority(BANKER_AUTHORITY)
+                        .requestMatchers(HttpMethod.DELETE, "/accounts/{accountId}").hasAuthority(BANKER_AUTHORITY)
                         .requestMatchers("/actuator/**").hasAuthority("SCOPE_rewards:PROMETHEUS")
                         .anyRequest().authenticated()
                 )
