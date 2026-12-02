@@ -27,14 +27,11 @@ public class TokenGeneratorTest {
 
     private static final Logger log = LoggerFactory.getLogger(TokenGeneratorTest.class);
 
-    private final JwtEncoder jwtEncoder;
-
     private final JwtDecoder jwtDecoder;
 
     private final TokenGenerator tokenGenerator;
 
     public TokenGeneratorTest(JwtEncoder jwtEncoder, JwtDecoder jwtDecoder) {
-        this.jwtEncoder = jwtEncoder;
         this.jwtDecoder = jwtDecoder;
         this.tokenGenerator = new TokenGenerator(jwtEncoder);
     }

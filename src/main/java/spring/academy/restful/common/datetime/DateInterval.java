@@ -2,9 +2,9 @@ package spring.academy.restful.common.datetime;
 
 public class DateInterval {
 
-	private SimpleDate start;
+	private final SimpleDate start;
 
-	private SimpleDate end;
+	private final SimpleDate end;
 
 	public DateInterval(SimpleDate start, SimpleDate end) {
 		this.start = start;

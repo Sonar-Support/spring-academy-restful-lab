@@ -194,8 +194,8 @@ public class AccountControllerUnitTests {
     @WithMockUser(username = "johnsmith", authorities = {"SCOPE_rewards:CUSTOMER"})
     public void shouldAddBeneficiary() throws Exception {
         doAnswer((a) -> {
-                    assertTrue(Long.valueOf(0L).equals(a.getArgument(0)));
-                    assertTrue("Rufo".equals(a.getArgument(1)));
+                    assertEquals(Long.valueOf(0L), a.getArgument(0));
+                    assertEquals("Rufo", a.getArgument(1));
                     return null;
                 }
         ).when(accountManager).addBeneficiary(0L, "Rufo");
@@ -223,9 +223,9 @@ public class AccountControllerUnitTests {
         given(accountManager.getAccount(0L)).willReturn(account);
 
         doAnswer((a) -> {
-                    assertTrue(account.getEntityId().equals(a.getArgument(0)));
-                    assertTrue(beneficiaryName.equals(a.getArgument(1)));
-                    assertTrue(allocationPercentages.equals(a.getArgument(2)));
+                    assertEquals(account.getEntityId(), a.getArgument(0));
+                    assertEquals(beneficiaryName, a.getArgument(1));
+                    assertEquals(allocationPercentages, a.getArgument(2));
                     return null;
                 }
         ).when(accountManager).removeBeneficiary(account.getEntityId(), beneficiaryName, allocationPercentages);

@@ -15,13 +15,13 @@ import java.io.Serializable;
  */
 public class Dining implements Serializable {
 
-	private MonetaryAmount amount;
+	private final MonetaryAmount amount;
 
-	private String creditCardNumber;
+	private final String creditCardNumber;
 
-	private String merchantNumber;
+	private final String merchantNumber;
 
-	private SimpleDate date;
+	private final SimpleDate date;
 
 	/**
 	 * Creates a new dining, reflecting an amount that was charged to a card by a merchant on the date specified.

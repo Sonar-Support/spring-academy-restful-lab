@@ -3,6 +3,7 @@ package spring.academy.restful.accounts.internal;
 import spring.academy.restful.common.money.Percentage;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import org.hibernate.Hibernate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import spring.academy.restful.rewards.internal.account.Account;
@@ -110,7 +111,7 @@ public class JpaAccountManager extends AbstractAccountManager {
 
 		if (account != null) {
 			// Force beneficiaries to load too - avoid Hibernate lazy loading error
-			account.getBeneficiaries().size();
+			Hibernate.initialize(account.getBeneficiaries());
 		}
 
 		return account;
