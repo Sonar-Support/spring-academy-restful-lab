@@ -41,17 +41,17 @@ $ curl -H "Authorization: Bearer $(./gradlew -q generateJwtToken)" http://localh
 
 Main sources are under `src/main/java/spring/academy/restful`:
 
-| Package | Purpose |
-| --- | --- |
-| `accounts/` | `AccountManager` API and its JPA implementation (`internal/`). |
-| `rewards/` | Public reward types: `Dining`, `AccountContribution`, `RewardConfirmation`. |
-| `rewards/internal/account/` | `Account`, `Beneficiary` and their JPA repositories. |
-| `rewards/internal/restaurant/` | `Restaurant`, the benefit percentage and the availability policies (`AlwaysAvailable`, `NeverAvailable`). |
-| `rewards/internal/reward/` | `RewardRepository` and its JDBC implementation, which records reward confirmations. |
-| `web/` | REST controller (`AccountController`) and request objects. |
-| `config/` | Spring wiring: security, repositories, services and the dev database. |
-| `config/authz/` | `AccountAuthorization`, the owner check used by `@PreAuthorize`. |
-| `hsqldb/` | Starts the embedded HSQLDB server in the `dev` profile. |
+| Package | Purpose                                                                                                                        |
+| --- |--------------------------------------------------------------------------------------------------------------------------------|
+| `accounts/` | `AccountManager` API and its JPA implementation (`internal/`).                                                                 |
+| `rewards/` | Public reward types: `Dining`, `AccountContribution`, `RewardConfirmation`.                                                    |
+| `rewards/internal/account/` | `Account`, `Beneficiary` and their JPA repositories.                                                                           |
+| `rewards/internal/restaurant/` | `Restaurant`, the benefit percentage and the availability policies (`AlwaysAvailable`, `NeverAvailable`).                      |
+| `rewards/internal/reward/` | `RewardRepository` and its JDBC implementation, which records reward confirmations.                                            |
+| `web/` | REST controller (`AccountController`) and request objects.                                                                     |
+| `config/` | Spring wiring: security, repositories, services and the dev database.                                                          |
+| `config/authz/` | `AccountAuthorization`, the owner check used by `@PreAuthorize`.                                                               |
+| `hsqldb/` | Starts the embedded HSQLDB serq:q!ver in the `dev` profile.                                                                    |
 | `common/` | Value types for money (`MonetaryAmount`, `Percentage`) and dates (`SimpleDate`, `DateInterval`), with Spring property editors. |
 
 Test sources live under `src/test/java` and include a token generator (`jwt/`) that is used by the `generateJwtToken` Gradle task.
