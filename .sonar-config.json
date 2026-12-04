@@ -2,6 +2,8 @@
   "project": {
     "projectKey": "Sonar-Support_spring-academy-restful-lab",
     "path": ".",
-    "serverUrl": "https://sonarcloud.io/"
+    "serverUrl": "https://sonarcloud.io/",
+    "organization": "sonar-support",
+    "region": "eu"
   }
 }
