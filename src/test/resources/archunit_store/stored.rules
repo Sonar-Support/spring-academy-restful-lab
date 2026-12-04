@@ -1,0 +1,8 @@
+#
+#Fri Dec 04 13:07:53 CET 2026
+no\ classes\ that\ reside\ in\ a\ package\ '..common..'\ should\ depend\ on\ classes\ that\ reside\ in\ any\ package\ ['..web..',\ '..config..',\ '..accounts..',\ '..rewards..']=8e618df3-a68f-41a4-a583-9b227b26c1d3
+no\ classes\ that\ reside\ in\ a\ package\ '..config.authz..'\ should\ depend\ on\ classes\ that\ reside\ in\ a\ package\ '..rewards.internal..'=37b6d5a3-cfda-435f-bd9f-905d966f31aa
+no\ classes\ that\ reside\ in\ a\ package\ '..rewards..'\ should\ depend\ on\ classes\ that\ reside\ in\ any\ package\ ['..web..',\ '..config..',\ '..accounts..']=51534ef0-226d-4c37-8c5d-a2c9e2c9fcfc
+no\ classes\ that\ reside\ in\ a\ package\ '..rewards.internal.restaurant..'\ should\ depend\ on\ classes\ that\ reside\ in\ a\ package\ '..rewards.internal.account..'=d3f9fed8-0559-48bd-a882-669ac542fca0
+no\ classes\ that\ reside\ in\ a\ package\ '..web..'\ should\ depend\ on\ classes\ that\ reside\ in\ a\ package\ '..rewards.internal..'=51acf17b-7f33-477f-9d8a-8e9262e50150
+slices\ matching\ 'spring.academy.restful.(*)..'\ should\ be\ free\ of\ cycles=42781ce6-4a78-4565-bd7f-6ed8db882afb
