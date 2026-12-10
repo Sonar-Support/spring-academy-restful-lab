@@ -45,7 +45,7 @@ class LineLoggingWriterTests {
 	}
 
 	@Test
-	void flushWithNothingPendingEmitsNothing() throws IOException {
+        void flushWithNothingPendingEmitsNothing() {
 		writer.flush();
 
 		assertThat(lines).isEmpty();
