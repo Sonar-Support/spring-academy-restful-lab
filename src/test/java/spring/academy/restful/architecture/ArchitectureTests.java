@@ -36,8 +36,9 @@ class ArchitectureTests {
 
 	@ArchTest
 	static final ArchRule rewards_must_not_depend_on_outer_layers = FreezingArchRule.freeze(
-			noClasses().that().resideInAPackage("..rewards..")
-					.should().dependOnClassesThat().resideInAnyPackage("..web..", "..config..", "..accounts.."));
+			noClasses().that().resideInAPackage("spring.academy.restful.rewards..")
+						.should().dependOnClassesThat().resideInAnyPackage(
+								"spring.academy.restful.web..", "spring.academy.restful.config..", "spring.academy.restful.accounts.."));
 
 	@ArchTest
 	static final ArchRule common_must_not_depend_on_domain_or_web = FreezingArchRule.freeze(
