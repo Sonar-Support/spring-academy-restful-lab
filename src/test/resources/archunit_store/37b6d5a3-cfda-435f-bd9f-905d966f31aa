@@ -1,0 +1,1 @@
+Method <spring.academy.restful.config.authz.AccountAuthorization.isOwnerOfTheAccount(java.lang.Long)> calls method <spring.academy.restful.rewards.internal.account.Account.getName()> in (AccountAuthorization.java:27)
