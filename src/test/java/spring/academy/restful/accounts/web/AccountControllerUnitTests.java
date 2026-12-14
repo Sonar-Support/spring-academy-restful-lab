@@ -2,7 +2,6 @@ package spring.academy.restful.accounts.web;
 
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,7 +50,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(AccountController.class)
 @Import({SecurityConfig.class, AccountAuthorization.class})
 @WithMockUser(username = Constants.SUBJECT, authorities = {"SCOPE_rewards:BANKER", "SCOPE_rewards:CUSTOMER"})
-public class AccountControllerUnitTests {
+class AccountControllerUnitTests {
 
     @Autowired
     private MockMvc mockMvc;
@@ -61,7 +60,7 @@ public class AccountControllerUnitTests {
 
     @Test
     @WithMockUser(username = "John Doe", authorities = {"SCOPE_rewards:CUSTOMER"})
-    public void shouldGetAccountDetails() throws Exception {
+    void shouldGetAccountDetails() throws Exception {
 
         given(accountManager.getAccount(0L))
                 .willReturn(new Account("1234567890", "John Doe"));
@@ -77,7 +76,7 @@ public class AccountControllerUnitTests {
     }
 
     @Test
-    public void nonExistingAccountIdGettingDetailsReturnsNotFound() throws Exception {
+    void nonExistingAccountIdGettingDetailsReturnsNotFound() throws Exception {
 
         given(accountManager.getAccount(any(Long.class)))
                 .willThrow(new IllegalArgumentException("No such account with id " + 9999L));
@@ -90,7 +89,7 @@ public class AccountControllerUnitTests {
     }
 
     @Test
-    public void getAccountDetailsReturnsNotFoundWhenAccountManagerReturnsNull() throws Exception {
+    void getAccountDetailsReturnsNotFoundWhenAccountManagerReturnsNull() throws Exception {
 
         given(accountManager.getAccount(any(Long.class)))
                 .willReturn(null);
@@ -103,7 +102,7 @@ public class AccountControllerUnitTests {
     }
 
     @Test
-    public void shouldCreateAccount() throws Exception {
+    void shouldCreateAccount() throws Exception {
         Account testAccount = new Account("1234512345", "Mary Jones");
         testAccount.setEntityId(21L);
 
@@ -122,7 +121,7 @@ public class AccountControllerUnitTests {
 
     @Test
     @WithMockUser(username = "johnsmith", authorities = {"SCOPE_rewards:CUSTOMER"})
-    public void creatingAccountRespondsForbidden() throws Exception {
+    void creatingAccountRespondsForbidden() throws Exception {
         Account testAccount = new Account("1234512345", "Mary Jones");
 
         mockMvc.perform(post("/accounts").with(csrf())
@@ -132,7 +131,7 @@ public class AccountControllerUnitTests {
     }
 
     @Test
-    public void stateChangingRequestWithoutCsrfTokenRespondsForbidden() throws Exception {
+    void stateChangingRequestWithoutCsrfTokenRespondsForbidden() throws Exception {
         Account testAccount = new Account("1234512345", "Mary Jones");
 
         mockMvc.perform(post("/accounts")
@@ -144,7 +143,7 @@ public class AccountControllerUnitTests {
     }
 
     @Test
-    public void shouldGetAllAccounts() throws Exception {
+    void shouldGetAllAccounts() throws Exception {
 
         List<Account> mockedListOfAccounts = List.of(new Account("123456789", "John Doe"));
         given(accountManager.getAllAccounts()).willReturn(mockedListOfAccounts);
@@ -159,7 +158,7 @@ public class AccountControllerUnitTests {
     }
 
     @Test
-    public void shouldGetExistingBeneficiary() throws Exception {
+    void shouldGetExistingBeneficiary() throws Exception {
 
         String beneficiaryName = "Rufo";
 
@@ -178,7 +177,7 @@ public class AccountControllerUnitTests {
     }
 
     @Test
-    public void getNonExistingBeneficiaryReturnsNotFound() throws Exception {
+    void getNonExistingBeneficiaryReturnsNotFound() throws Exception {
 
         String beneficiaryName = "Rufox";
 
@@ -192,8 +191,8 @@ public class AccountControllerUnitTests {
 
     @Test
     @WithMockUser(username = "johnsmith", authorities = {"SCOPE_rewards:CUSTOMER"})
-    public void shouldAddBeneficiary() throws Exception {
-        doAnswer((a) -> {
+    void shouldAddBeneficiary() throws Exception {
+        doAnswer(a -> {
                     assertEquals(Long.valueOf(0L), a.getArgument(0));
                     assertEquals("Rufo", a.getArgument(1));
                     return null;
@@ -211,7 +210,7 @@ public class AccountControllerUnitTests {
 
     @Test
     @WithMockUser(username = "johnsmith", authorities = {"SCOPE_rewards:CUSTOMER"})
-    public void shouldRemoveUniqueBeneficiary() throws Exception {
+    void shouldRemoveUniqueBeneficiary() throws Exception {
 
         String beneficiaryName = "Rufo";
         Account account = new Account("1234567890", "John Doe");
@@ -222,7 +221,7 @@ public class AccountControllerUnitTests {
 
         given(accountManager.getAccount(0L)).willReturn(account);
 
-        doAnswer((a) -> {
+        doAnswer(a -> {
                     assertEquals(account.getEntityId(), a.getArgument(0));
                     assertEquals(beneficiaryName, a.getArgument(1));
                     assertEquals(allocationPercentages, a.getArgument(2));
@@ -242,7 +241,7 @@ public class AccountControllerUnitTests {
     // gives the remainder to a random remaining beneficiary so that the total is exactly 100%. Hence we can't assert
     // an exact map: we capture it and check the total and that each share is 33% or 34%.
     // The removal itself is invoked with an empty map of allocation percentages.
-    public void shouldRemoveNonUniqueBeneficiary() throws Exception {
+    void shouldRemoveNonUniqueBeneficiary() throws Exception {
         String beneficiaryName = "Rufo";
         Beneficiary beneficiaryToBeDeleted = new Beneficiary(beneficiaryName, new Percentage(0.25));
 
@@ -280,7 +279,7 @@ public class AccountControllerUnitTests {
 
     @Test
     @WithMockUser(username = "johnsmith", authorities = {"SCOPE_rewards:CUSTOMER"})
-    public void updateAllocationPercentagesReturnForbidden() throws Exception {
+    void updateAllocationPercentagesReturnForbidden() throws Exception {
         Map<String, Percentage> allocationPercentages = Map.of(
                 "Pascal", new Percentage(0.33),
                 "Ada", new Percentage(0.33),
@@ -301,7 +300,7 @@ public class AccountControllerUnitTests {
 
     @Test
     @WithMockUser(username = "johnsmith", authorities = {"SCOPE_rewards:CUSTOMER"})
-    public void removeNonExistingBeneficiaryReturnsNotFound() throws Exception {
+    void removeNonExistingBeneficiaryReturnsNotFound() throws Exception {
         String beneficiaryName = "Rufox";
         Account account = new Account("1234567890", "John Doe");
 
@@ -315,7 +314,7 @@ public class AccountControllerUnitTests {
 
     @Test
     @WithMockUser(username = "johnsmith", authorities = {"SCOPE_rewards:CUSTOMER"})
-    public void removeBeneficiaryFromNonExistingAccountReturnsNotFound() throws Exception {
+    void removeBeneficiaryFromNonExistingAccountReturnsNotFound() throws Exception {
         given(accountManager.getAccount(anyLong())).willReturn(null);
 
         mockMvc.perform(get("/accounts/{accountId}/beneficiaries/{beneficiaryName}", anyLong(), "Rufo"))
@@ -328,8 +327,7 @@ public class AccountControllerUnitTests {
     protected static String asJsonString(final Object obj) {
         try {
             final ObjectMapper mapper = new ObjectMapper();
-            final String jsonContent = mapper.writeValueAsString(obj);
-            return jsonContent;
+            return mapper.writeValueAsString(obj);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

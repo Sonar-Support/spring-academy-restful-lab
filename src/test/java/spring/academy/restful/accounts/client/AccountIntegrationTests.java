@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-public class AccountIntegrationTests {
+class AccountIntegrationTests {
 
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String BEARER_AUTHENTICATION = "Bearer ";
@@ -56,7 +56,7 @@ public class AccountIntegrationTests {
     }
 
     @Test
-    public void shouldListAccounts() {
+    void shouldListAccounts() {
         ResponseEntity<?> response = makeAuthenticatedHttpRequest(
                 "/accounts",
                 HttpMethod.GET,
@@ -76,7 +76,7 @@ public class AccountIntegrationTests {
     }
 
     @Test
-    public void shouldGetAccount() {
+    void shouldGetAccount() {
 
         Consumer<JwtClaimsSet.Builder> claimSet =
                 claims -> claims
@@ -103,7 +103,7 @@ public class AccountIntegrationTests {
     }
 
     @Test
-    public void shouldRespondWithForbiddenGettingAccount() {
+    void shouldRespondWithForbiddenGettingAccount() {
         Consumer<JwtClaimsSet.Builder> claimSet =
                 claims -> claims
                         .subject("Wrong username")
@@ -121,7 +121,7 @@ public class AccountIntegrationTests {
     }
 
     @Test
-    public void shouldCreateAccount() throws URISyntaxException {
+    void shouldCreateAccount() throws URISyntaxException {
         // Use a unique number to avoid conflicts
         String number = String.format("12345%4d", random.nextInt(10000));
         Account account = new Account(number, "John Doe");
@@ -131,7 +131,7 @@ public class AccountIntegrationTests {
     }
 
     @Test
-    public void serverShouldRespondsWithConflictStatusWhenConflictingAccountNumber() throws URISyntaxException {
+    void serverShouldRespondsWithConflictStatusWhenConflictingAccountNumber() throws URISyntaxException {
         String number = "123123123";
         Account account1 = new Account(number, "John Doe");
         account1.addBeneficiary("Jane Doe");
@@ -142,7 +142,7 @@ public class AccountIntegrationTests {
     }
 
     @Test
-    public void shouldAddAndDeleteBeneficiaryWithoutResettingAllocationPercentages() {
+    void shouldAddAndDeleteBeneficiaryWithoutResettingAllocationPercentages() {
         // perform both add and delete to avoid issues with side effects
         String beneficiaryName = "David";
         Long accountId = 1L;
@@ -150,7 +150,7 @@ public class AccountIntegrationTests {
     }
 
     @Test
-    public void shouldDeleteBeneficiaryAndResetAllocationPercentages() {
+    void shouldDeleteBeneficiaryAndResetAllocationPercentages() {
         String beneficiaryName = "Antolin";
         Long accountId = 3L;
         ResponseEntity<?> response = makeAuthenticatedHttpRequest(
