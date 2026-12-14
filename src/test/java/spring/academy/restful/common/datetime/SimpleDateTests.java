@@ -11,10 +11,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * Unit tests for the "Simple Date" wrapper that tracks
  * month/date/year only, with no provision for tracking time.
  */
-public class SimpleDateTests {
+class SimpleDateTests {
 
 	@Test
-	public void testToday() {
+        void testToday() {
 		SimpleDate today = SimpleDate.today();
                 assertEquals(today, SimpleDate.valueOf(LocalDate.now(ZoneId.systemDefault())));
 	}
@@ -28,7 +28,7 @@ public class SimpleDateTests {
 	}
 
 	@Test
-	public void testValueOfTime() {
+        void testValueOfTime() {
 		SimpleDate today = SimpleDate.today();
 		long time = today.inMilliseconds();
 		SimpleDate today2 = SimpleDate.valueOf(time);
