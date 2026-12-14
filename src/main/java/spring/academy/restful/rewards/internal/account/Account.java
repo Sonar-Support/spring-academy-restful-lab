@@ -202,11 +202,7 @@ public class Account {
 				return false;
 			}
 		}
-		if (totalPercentage.equals(Percentage.oneHundred())) {
-			return true;
-		} else {
-			return false;
-		}
+                return totalPercentage.equals(Percentage.oneHundred());
 	}
 
 	public void setValid(boolean valid) {
