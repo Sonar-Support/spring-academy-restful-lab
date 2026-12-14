@@ -13,25 +13,25 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 class SimpleDateTests {
 
-	@Test
+        @Test
         void testToday() {
-		SimpleDate today = SimpleDate.today();
+                SimpleDate today = SimpleDate.today();
                 assertEquals(today, SimpleDate.valueOf(LocalDate.now(ZoneId.systemDefault())));
-	}
+        }
 
-	@Test
-        public void testValueOfLocalDate() {
-		SimpleDate today = SimpleDate.today();
+        @Test
+        void testValueOfLocalDate() {
+                SimpleDate today = SimpleDate.today();
                 LocalDate date = today.asDate();
-		SimpleDate today2 = SimpleDate.valueOf(date);
-		assertEquals(today, today2);
-	}
+                SimpleDate today2 = SimpleDate.valueOf(date);
+                assertEquals(today, today2);
+        }
 
-	@Test
+        @Test
         void testValueOfTime() {
-		SimpleDate today = SimpleDate.today();
-		long time = today.inMilliseconds();
-		SimpleDate today2 = SimpleDate.valueOf(time);
-		assertEquals(today, today2);
-	}
+                SimpleDate today = SimpleDate.today();
+                long time = today.inMilliseconds();
+                SimpleDate today2 = SimpleDate.valueOf(time);
+                assertEquals(today, today2);
+        }
 }
