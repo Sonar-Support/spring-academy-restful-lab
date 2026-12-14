@@ -59,7 +59,7 @@ public class JwtConfig {
         NimbusJwtDecoder jwtDecoder = NimbusJwtDecoder.withPublicKey(pub).build();
         OAuth2TokenValidator<Jwt> defaults = JwtValidators.createDefaultWithIssuer(Constants.ISSUER);
         OAuth2TokenValidator<Jwt> audience = new JwtClaimValidator<List<Object>>(JwtClaimNames.AUD,
-                (aud) -> !Collections.disjoint(aud, Constants.AUDIENCE));
+                aud -> !Collections.disjoint(aud, Constants.AUDIENCE));
         jwtDecoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(defaults, audience));
         return jwtDecoder;
     }

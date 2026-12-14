@@ -1,8 +1,10 @@
 package spring.academy.restful.common.datetime;
 
 import java.beans.PropertyEditorSupport;
-import java.text.DateFormat;
-import java.text.ParseException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.FormatStyle;
 import java.util.Locale;
 
 /**
@@ -11,7 +13,8 @@ import java.util.Locale;
  */
 public class SimpleDateEditor extends PropertyEditorSupport {
 
-	private final DateFormat dateFormat =DateFormat.getDateInstance(DateFormat.LONG, Locale.ENGLISH);
+        private final DateTimeFormatter dateFormat = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
+                        .withLocale(Locale.ENGLISH);
 	
 	@Override
 	public String getAsText() {
@@ -19,15 +22,15 @@ public class SimpleDateEditor extends PropertyEditorSupport {
 		if (date == null) {
 			return "";
 		} else {
-			return dateFormat.format(date.asDate());
+                        return dateFormat.format(date.asDate());
 		}
 	}
 	
 	@Override
 	public void setAsText(String text) throws IllegalArgumentException {
 		try {
-			setValue(SimpleDate.valueOf(dateFormat.parse(text)));
-		} catch (ParseException e) {
+                        setValue(SimpleDate.valueOf(LocalDate.parse(text, dateFormat)));
+                } catch (DateTimeParseException e) {
 			throw new IllegalArgumentException("Unable to convert String '" + text + "' to a SimpleDate", e);
 		}
 	}

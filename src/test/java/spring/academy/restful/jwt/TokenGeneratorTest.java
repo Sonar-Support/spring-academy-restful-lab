@@ -49,7 +49,7 @@ public class TokenGeneratorTest {
 
     @Test
     void generateTokenWithWrongAudienceThrowsExceptionWhenDecoding() {
-        String token = tokenGenerator.generate((claims) -> claims.audience(List.of("https://wrong")));
+        String token = tokenGenerator.generate(claims -> claims.audience(List.of("https://wrong")));
         assertNotNull(token);
         log.info("Wrong audience token {}", token);
         Exception exception = assertThrows(JwtValidationException.class, () -> {
@@ -61,7 +61,7 @@ public class TokenGeneratorTest {
 
     @Test
     void generateExpiredTokenThrowsExceptionWhenDecoding() {
-        String token = tokenGenerator.generate((claims) -> claims
+        String token = tokenGenerator.generate(claims -> claims
                 .issuedAt(Instant.now().minusSeconds(3600))
                 .expiresAt(Instant.now().minusSeconds(3599))
         );
